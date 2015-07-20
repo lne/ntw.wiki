@@ -1,0 +1,1 @@
+http://tsurugeek.hatenablog.jp/entry/20100419/1271680167
