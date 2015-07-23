@@ -6,6 +6,36 @@ Java製の業務アプリケーションが多い。
 しかし、不良なリリースや、JRuby固有の問題などに陥り、開発が予想外に苦労していた。
 本発表では、JRubyでWindowsサーバで動かすRuby on Railsアプリケーションの開発で得たノウハウを紹介する。
 
+・背景
+
+当社では、昨年10月にある業務システムの再構築で、元もJavaで実装したアプリケーションをJRubyで新しいバージョンの開発を行いました。新しいアプリケーションのシステム要件として、以下の内容が含めている。
+　既存のWindowsサーバをそのまま流用したく、Linuxサーバを使わない。アプリケーションサーバとデータベースサーバとファイルサーバがわかれていて、アプリケーションサーバとファイルサーバのやり取りはWindows共有フォルダを利用する。
+　データベースは既存と同じくOracleDBを利用する。該当業務システムにいくつかアプリケーションが含まれ、再構築対象は一部アプリケーションのみなので、データベースの構造はできるだけ変更しない。
+上記の要件以外に、開発費用を抑える上で、早期リリースを期待している。
+
+JRuby、CRubyとJavaに対し、それぞれのメリット・デメリットを検討し、下記の理由でJRubyでRuby on Rails（以下Rails）でのアプリケーション開発を決定した。
+　CRubyより、JRubyのほうはWindows上に動かす時の安定性が良いし、実行速度も高い、既存のJavaライブラリを流用でき、生産性も良い。
+　Javaより、JRubyのほうは、プログラミングの時間短縮で、開発スピードを上げることができ、コストの削減と早期リリースを期待できる。
+
+
+
+
+http://www.limy.org/program/db/not_oracle.html
+http://el.jibun.atmarkit.co.jp/rails/2011/04/crubyjruby-ac31.html
+http://www.atmarkit.co.jp/ait/articles/0805/19/news116.html
+http://builder.japan.zdnet.com/java/20385007/
+http://el.jibun.atmarkit.co.jp/rails/2011/04/crubyjruby-ac31.html
+http://www.mruby.jp/engineer_recruitment/fan_contents_08.php
+http://www.engineyard.co.jp/blog/2012/rails-development-on-windows-seriously/
+
+
+
+
+　
+
+
+
+
 
 
 
