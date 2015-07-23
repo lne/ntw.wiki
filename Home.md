@@ -27,7 +27,7 @@ http://builder.japan.zdnet.com/java/20385007/
 http://el.jibun.atmarkit.co.jp/rails/2011/04/crubyjruby-ac31.html
 http://www.mruby.jp/engineer_recruitment/fan_contents_08.php
 http://www.engineyard.co.jp/blog/2012/rails-development-on-windows-seriously/
-
+http://tsurugeek.hatenablog.jp/entry/20100419/1271680167
 
 
 
