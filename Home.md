@@ -1,3 +1,6 @@
+ /home/wei/.rvm/gems/ruby-2.2.2/gems/bundler-1.10.6/lib/bundler/cli/install.rb
+
+
 試したところ、CRubyはWindows共有フォルダへアクセスできるが、JRubyはできないことが分かっていた。原因究明調査を行い、JRubyの固有問題と判明した。そこで、我々は、Javaのライブラリを利用することによりこの問題を解決することにした。
 
 実際には、複合主キーの扱いの問題や特定のSQLを発行できない問題も発生した。
