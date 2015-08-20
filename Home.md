@@ -1,6 +1,32 @@
  /home/wei/.rvm/gems/ruby-2.2.2/gems/bundler-1.10.6/lib/bundler/cli/install.rb
 
+[wei@localhost ntw]$ cat bin/bundle
+#!/usr/bin/env ruby
 
+# Exit cleanly from an early interrupt
+Signal.trap("INT") { exit 1 }
+
+current_path = File.expand_path('../', __FILE__)
+bundler_path = File.expand_path('../vendor/bundle/ruby/2.2.0/gems/bundler-1.10.6/lib', current_path)
+$LOAD_PATH.unshift bundler_path
+require_relative '../vendor/bundle/ruby/2.2.0/gems/bundler-1.10.6/lib/bundler'
+# Check if an older version of bundler is installed
+p $LOAD_PATH
+$LOAD_PATH.each do |path|
+  if path =~ %r'/bundler-0\.(\d+)' && $1.to_i < 9
+    err = "Looks like you have a version of bundler that's older than 0.9.\n"
+    err << "Please remove your old versions.\n"
+    err << "An easy way to do this is by running `gem cleanup bundler`."
+    abort(err)
+  end
+end
+
+require 'bundler/friendly_errors'
+Bundler.with_friendly_errors do
+  require 'bundler/cli'
+  Bundler::CLI.start(ARGV, :debug => true)
+end
+[wei@localhost
 試したところ、CRubyはWindows共有フォルダへアクセスできるが、JRubyはできないことが分かっていた。原因究明調査を行い、JRubyの固有問題と判明した。そこで、我々は、Javaのライブラリを利用することによりこの問題を解決することにした。
 
 実際には、複合主キーの扱いの問題や特定のSQLを発行できない問題も発生した。
